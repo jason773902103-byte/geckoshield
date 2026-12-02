@@ -54,6 +54,10 @@ GeckoShield uses **CoinGecko API & CoinGecko Onchain (GeckoTerminal)** data as t
 
 ![GeckoShield Live Solana Pre-Swap Safety Report](docs/geckoshield-live.png)
 
+![GeckoShield Live Solana Wallet Shield Scan](docs/wallet-shield-scan.svg)
+
+![GeckoShield Native Solana Actions / Blink v2.2 Endpoint](docs/solana-blink-v22.svg)
+
 ---
 
 ## Quickstart (Run Locally in 30 Seconds)

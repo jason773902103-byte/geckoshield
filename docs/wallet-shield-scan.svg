@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="322" viewBox="0 0 920 322">
+  <rect width="920" height="322" rx="14" fill="#0b1220" stroke="#1e293b" stroke-width="2"/>
+  <rect width="920" height="44" rx="14" fill="#111a2e"/>
+  <circle cx="24" cy="22" r="6" fill="#ef4444"/>
+  <circle cx="44" cy="22" r="6" fill="#f59e0b"/>
+  <circle cx="64" cy="22" r="6" fill="#10b981"/>
+  <text x="86" y="26" fill="#f8fafc" font-family="-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700">GeckoShield — Live Solana Wallet Shield Audit (SPL + Token-2022)</text>
+  <text x="896" y="26" text-anchor="end" fill="#10b981" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="600">Live Solana Mainnet RPC + CoinGecko</text>
+  <text x="24" y="74" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">$ curl -s "http://localhost:3000/api/wallet?address=vines1vzrYbzLMRdu58ou5XTby4qAqVRLmqo36NKPTg"</text>
+<text x="24" y="94" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">Wallet: vines1vzrYbzLMRdu58ou5XTby4qAqVRLmqo36NKPTg | Solana Mainnet Slot: #476537196</text>
+<text x="24" y="114" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">SOL Balance: 0.0399 SOL ($2.88) | Total Value: $2.88</text>
+<text x="24" y="134" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">SPL / Token-2022 Holdings Audited: 7 | Flagged Tokens: 6</text>
+<text x="24" y="154" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13"></text>
+<text x="24" y="174" fill="#f87171" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">  [HIGH_RISK] HyU5k4ZKMk...re2fBL (SPL) | Bal: 1 | $0.00 | Active Mint Authority, Active Freeze Authority, Unpriced / Illiquid Token</text>
+<text x="24" y="194" fill="#f87171" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">  [HIGH_RISK] C4TJbSnUyh...sh4XjE (SPL) | Bal: 16 | $0.00 | Active Mint Authority, Unpriced / Illiquid Token</text>
+<text x="24" y="214" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">  [CAUTION  ] FS66v5XYtJ...pU4ss8 (SPL) | Bal: 29.621 | $0.00 | Unpriced / Illiquid Token</text>
+<text x="24" y="234" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">  [CAUTION  ] EPjFWdd5Au...yTDt1v (SPL) | Bal: 127.11 | $0.00 | Unpriced / Illiquid Token</text>
+<text x="24" y="254" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">  [CAUTION  ] Fxgdfsy1Z5...CpKmQZ (SPL) | Bal: 50 | $0.00 | Unpriced / Illiquid Token</text>
+<text x="24" y="274" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">  [CAUTION  ] 55USDUivJL...iZ5PwG (SPL) | Bal: 115 | $0.00 | Unpriced / Illiquid Token</text>
+</svg>
