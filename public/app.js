@@ -9,7 +9,7 @@ const FIAT_SYMBOLS = { usd: '$', cny: '¥', eur: '€', gbp: '£', jpy: '¥' };
 
 function formatMoney(usdAmount, fiatRates = { usd: 1 }) {
   const code = $('fiatSelect').value || 'usd';
-  const rate = Number(fiatRates?.[code] || 1);
+  const rate = code === 'usd' ? 1 : Number(fiatRates?.[code] || 1);
   const sym = FIAT_SYMBOLS[code] || '$';
   const val = Number(usdAmount || 0) * rate;
   if (!Number.isFinite(val)) return `${sym}0`;

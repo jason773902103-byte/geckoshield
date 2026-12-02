@@ -38,11 +38,11 @@
       <h2 id="heroTitle">Is this Solana token safe to buy?</h2>
       <p id="heroSubtitle">Paste any Solana token mint address or ticker. GeckoShield checks live CoinGecko liquidity, recent DEX trades, and Solana Mainnet mint/freeze authorities in plain English.</p>
 
-      <form id="searchForm" class="search-row">
+      <form id="searchForm" class="search-row" novalidate>
         <input id="queryInput" class="search-input" type="text" placeholder="Paste Solana mint address or symbol (e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 or BONK)" autocomplete="off">
         <div id="tradeSizeWrap" class="trade-size-wrap">
           <label for="tradeSizeInput">Swap $</label>
-          <input id="tradeSizeInput" type="number" min="10" max="1000000" step="50" value="500">
+          <input id="tradeSizeInput" type="number" min="1" max="1000000" step="any" value="500">
         </div>
         <button id="checkBtn" class="btn" type="submit">Check Safety</button>
       </form>
