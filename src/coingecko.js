@@ -67,29 +67,39 @@ export class CoinGeckoClient {
     const cached = getCached(cacheKey);
     if (cached) return { ...cached, cached: true };
 
-    const res = await this.fetch(url, {
-      headers: this.buildHeaders(isMarket),
-      signal: AbortSignal.timeout(12_000),
-    });
+    let lastErr = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const res = await this.fetch(url, {
+        headers: this.buildHeaders(isMarket),
+        signal: AbortSignal.timeout(12_000),
+      });
 
-    if (!res.ok) {
+      if (res.ok) {
+        const data = await res.json();
+        const wrapped = {
+          data,
+          source: url,
+          fetchedAt: new Date().toISOString(),
+          tier: this.tier,
+          cached: false,
+        };
+        setCached(cacheKey, wrapped, ttlMs);
+        return wrapped;
+      }
+
       const body = await res.text().catch(() => '');
-      const err = new Error(`CoinGecko API HTTP ${res.status} for ${url}: ${body.slice(0, 180)}`);
-      err.status = res.status;
-      err.url = url;
-      throw err;
+      lastErr = new Error(`CoinGecko API HTTP ${res.status} for ${url}: ${body.slice(0, 180)}`);
+      lastErr.status = res.status;
+      lastErr.url = url;
+      if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+        const retryAfter = Number(res.headers.get('retry-after') || 0);
+        const delayMs = retryAfter > 0 ? retryAfter * 1000 : (1500 * Math.pow(2, attempt) + Math.floor(Math.random() * 400));
+        await new Promise((r) => setTimeout(r, Math.min(delayMs, 8000)));
+        continue;
+      }
+      throw lastErr;
     }
-
-    const data = await res.json();
-    const wrapped = {
-      data,
-      source: url,
-      fetchedAt: new Date().toISOString(),
-      tier: this.tier,
-      cached: false,
-    };
-    setCached(cacheKey, wrapped, ttlMs);
-    return wrapped;
+    throw lastErr;
   }
 
   async getSolanaTokenWithPools(mint) {
