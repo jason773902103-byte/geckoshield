@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeckoShield — Plain-English Solana Pre-Swap Safety Check &amp; Blink</title>
+  <link rel="icon" href="/shield-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="/shield-icon.svg" alt="GeckoShield">
+        <div>
+          <h1>GeckoShield</h1>
+          <span>Know before you swap on Solana — no jargon, live on-chain proof</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <select id="fiatSelect" class="pill-select" aria-label="Display Currency">
+          <option value="usd">USD ($)</option>
+          <option value="cny">CNY (¥)</option>
+          <option value="eur">EUR (€)</option>
+          <option value="gbp">GBP (£)</option>
+          <option value="jpy">JPY (¥)</option>
+        </select>
+        <button id="connectWalletBtn" class="btn btn-secondary">Connect Solana Wallet</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="token">Pre-Swap Token Check</button>
+        <button class="mode-tab" data-mode="wallet">Wallet Shield Scan</button>
+      </div>
+
+      <h2 id="heroTitle">Is this Solana token safe to buy?</h2>
+      <p id="heroSubtitle">Paste any Solana token mint address or ticker. GeckoShield checks live CoinGecko liquidity, recent DEX trades, and Solana Mainnet mint/freeze authorities in plain English.</p>
+
+      <form id="searchForm" class="search-row">
+        <input id="queryInput" class="search-input" type="text" placeholder="Paste Solana mint address or symbol (e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 or BONK)" autocomplete="off">
+        <div id="tradeSizeWrap" class="trade-size-wrap">
+          <label for="tradeSizeInput">Swap $</label>
+          <input id="tradeSizeInput" type="number" min="10" max="1000000" step="50" value="500">
+        </div>
+        <button id="checkBtn" class="btn" type="submit">Check Safety</button>
+      </form>
+
+      <div id="tokenChips" class="quick-chips">
+        <span class="label">Try live:</span>
+        <button class="chip" type="button" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+        <button class="chip" type="button" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+        <button class="chip" type="button" data-mint="So11111111111111111111111111111111111111112">Wrapped SOL</button>
+        <button class="chip" type="button" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+      </div>
+    </section>
+
+    <div id="statusBox" class="loading hidden">Checking Solana Mainnet RPC &amp; CoinGecko Onchain API...</div>
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <!-- Token Safety Report -->
+    <main id="tokenReport" class="hidden">
+      <div class="card">
+        <div class="verdict-header">
+          <div id="scoreRing" class="score-ring">
+            <span id="scoreNum" class="num">--</span>
+            <span class="of">/ 100</span>
+          </div>
+          <div class="verdict-meta">
+            <div class="token-title-row">
+              <img id="tokenImg" src="/shield-icon.svg" alt="">
+              <h3 id="tokenName">--</h3>
+              <span id="verdictBadge" class="badge SAFE">--</span>
+            </div>
+            <p id="verdictHeadline" class="headline">--</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="k">Live Price</div>
+            <div id="statPrice" class="v">--</div>
+            <div id="statChange" class="sub">--</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Total DEX Liquidity</div>
+            <div id="statLiquidity" class="v">--</div>
+            <div id="statPools" class="sub">--</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Est. Slippage (<span id="statTradeLabel">$500</span>)</div>
+            <div id="statSlippage" class="v">--</div>
+            <div id="statPoolAge" class="sub">--</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">24h DEX Volume</div>
+            <div id="statVolume" class="v">--</div>
+            <div id="statProgram" class="sub">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="section-title">
+            <span>Plain-English Safety Checks</span>
+            <span id="slotLabel" style="font-size:12px;color:var(--muted);">Solana Mainnet</span>
+          </div>
+          <div id="checksList" class="check-list"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="section-title">
+              <span>24h Live Pool Price (CoinGecko OHLCV)</span>
+              <span id="ohlcvRange" style="font-size:12px;color:var(--muted);">1h candles</span>
+            </div>
+            <div id="sparklineWrap" style="height:120px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span>Recent Live Buy vs Sell Flow</span>
+              <span id="flowSample" style="font-size:12px;color:var(--muted);">--</span>
+            </div>
+            <div class="pressure-bar">
+              <div id="buyBar" class="pressure-buy" style="width:50%"></div>
+              <div id="sellBar" class="pressure-sell" style="width:50%"></div>
+            </div>
+            <div id="flowCaption" style="font-size:12px;color:var(--muted);">--</div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span>Trade Size Slippage Stress Test</span>
+            </div>
+            <table class="slippage-table">
+              <thead>
+                <tr><th>Trade Size</th><th>Est. Impact</th><th>Guidance</th></tr>
+              </thead>
+              <tbody id="slippageBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>Shareable Solana Blink (Solana Actions v2.2)</span>
+          <button id="stampReceiptBtn" class="btn btn-secondary" type="button">Stamp On-Chain Memo Receipt</button>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--muted);">
+          Paste this Action URL into any Solana Blink client (Dialect, Phantom, Solflare) to show a live CoinGecko + Solana RPC safety card right inside social feeds and stamp an optional on-chain Memo receipt.
+        </p>
+        <div class="blink-box">
+          <div style="font-size:12px;color:var(--muted);">Solana Action Endpoint (GET &amp; POST):</div>
+          <div id="blinkUrl" class="blink-url">--</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="copyBlinkBtn" class="btn btn-secondary" type="button">Copy Blink URL</button>
+            <a id="previewBlinkLink" class="btn btn-secondary" target="_blank" rel="noopener" style="text-decoration:none;">Inspect Blink JSON</a>
+          </div>
+          <div id="receiptStatus" style="margin-top:8px;font-size:12px;color:var(--safe);"></div>
+        </div>
+
+        <details style="margin-top:14px;font-size:12px;color:var(--muted);">
+          <summary style="cursor:pointer;">Data Provenance &amp; Live API Sources</summary>
+          <ul id="provenanceList" style="padding-left:18px;margin-top:8px;"></ul>
+        </details>
+      </div>
+    </main>
+
+    <!-- Wallet Shield Report -->
+    <section id="walletReport" class="card hidden">
+      <div class="section-title">
+        <span>Wallet Shield Scan</span>
+        <span id="walletFlagSummary" class="badge SAFE">--</span>
+      </div>
+      <div class="stats-grid" style="margin-top:0;margin-bottom:16px;">
+        <div class="stat-box">
+          <div class="k">Total Estimated Value</div>
+          <div id="walletTotalVal" class="v">--</div>
+          <div id="walletAddrShort" class="sub">--</div>
+        </div>
+        <div class="stat-box">
+          <div class="k">Native SOL Balance</div>
+          <div id="walletSolBal" class="v">--</div>
+          <div id="walletSolVal" class="sub">--</div>
+        </div>
+        <div class="stat-box">
+          <div class="k">SPL / Token-2022 Holdings</div>
+          <div id="walletTokCount" class="v">--</div>
+          <div class="sub">Top holdings audited live on-chain</div>
+        </div>
+      </div>
+      <div id="walletTokensList" class="check-list"></div>
+    </section>
+
+    <!-- Live Trending Solana Tokens -->
+    <section class="card">
+      <div class="section-title">
+        <span>Live Trending Solana Tokens (Click to Safety-Check)</span>
+        <span style="font-size:12px;color:var(--muted);">Powered by CoinGecko Onchain API</span>
+      </div>
+      <div id="trendingGrid" class="trending-grid">
+        <div style="font-size:13px;color:var(--muted);">Loading live Solana pools from CoinGecko...</div>
+      </div>
+    </section>
+
+    <footer class="cg-footer">
+      <div>
+        Market prices, OHLCV, pools &amp; DEX trades powered by
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>
+        · Mint/Freeze authority &amp; wallet checks verified live on Solana Mainnet RPC.
+      </div>
+      <div>GeckoShield · Long Tail Hackathon (Consumer Apps Track)</div>
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
