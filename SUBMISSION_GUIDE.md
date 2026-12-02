@@ -31,7 +31,7 @@
    - **2:45–3:00:** Show CoinGecko attribution + live provenance drawer + `npm test` passing cleanly.
 
 4. **Copy-Paste Superteam Earn Submission Form Fields:**
-   - **Public GitHub repository:** `https://github.com/<YOUR_GITHUB>/geckoshield`
+   - **Public GitHub repository:** `https://github.com/jason773902103-byte/geckoshield`
    - **Demo video (up to 3 minutes):** `<YOUR_YOUTUBE_OR_LOOM_URL>`
    - **Project name and one-line pitch:**
      `GeckoShield — Plain-English Solana pre-swap safety companion, Wallet Shield, and native Solana Blink powered by CoinGecko Onchain API & live Solana RPC.`

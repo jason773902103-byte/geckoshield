@@ -50,12 +50,18 @@ GeckoShield uses **CoinGecko API & CoinGecko Onchain (GeckoTerminal)** data as t
 
 ---
 
+## Screenshots
+
+![GeckoShield Live Solana Pre-Swap Safety Report](docs/geckoshield-live.png)
+
+---
+
 ## Quickstart (Run Locally in 30 Seconds)
 
 Prerequisites: **Node.js 20+**
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/jason773902103-byte/geckoshield.git
 cd geckoshield
 cp .env.example .env
 npm install
